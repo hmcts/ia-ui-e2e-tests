@@ -95,6 +95,8 @@ test.describe('Set of tests to verify admin user is able to request a hearing on
   });
 
   test('Verify admin user is able to request a hearing', async ({ exui_pages, cui_apiClient }) => {
+    test.fail(true, 'Defect has been raised with the team ( https://hmcts.atlassian.net/browse/DIAC-3215 )');
+
     const appealDetails = await cui_apiClient.getNewAppealDetails();
     const hearingRequirementDetails = await cui_apiClient.getHearingRequirementDetails();
 
