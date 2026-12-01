@@ -64,6 +64,9 @@ export class StartAppealSponsorAddressPage extends ExuiBase {
   public async completePageAndContinue(options: {
     addressPreference: 'Post Code Search' | 'Enter Address Manually';
     postCode: string;
+    postCodeSearch?: {
+      valuseOfAddressToSelectFromDropdown: string;
+    };
     manualAddress?: {
       buildingAndStreet: string;
       townOrCity: string;
@@ -75,6 +78,9 @@ export class StartAppealSponsorAddressPage extends ExuiBase {
   }): Promise<void> {
     switch (options.addressPreference) {
       case 'Post Code Search':
+        if (!options.postCode) {
+          throw new Error('valuseOfAddressToSelectFromDropdown is required when addressPreference is "Post Code Search".');
+        }
         await this.$inputs.sponsorAddressPostcodeInput.fill(options.postCode);
         await expect(this.$inputs.sponsorAddressPostcodeInput).toHaveValue(options.postCode);
 
@@ -83,7 +89,7 @@ export class StartAppealSponsorAddressPage extends ExuiBase {
         await expect(this.$static.sponsorAddressSelectAddressLabel).toBeVisible();
         await expect(this.$static.sponsorAddressSelectAddressLabel).toHaveText('Select an address');
         await expect(this.$static.sponsorAddressListOptions.nth(0)).toContainText('addresses found');
-        await this.$interactive.sponsorAddressListSelect.selectOption({ index: 1 });
+        await this.$interactive.sponsorAddressListSelect.selectOption({ label: options.postCodeSearch?.valuseOfAddressToSelectFromDropdown });
         await expect(this.$inputs.sponsorAddressDetailPostCodeInput).toHaveValue(new RegExp(options.postCode, 'i'));
         break;
 

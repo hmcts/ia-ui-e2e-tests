@@ -121,6 +121,9 @@ test.describe('Tests to verify legal rep is able to submit new appeal on exui', 
       await exui_pages.startAppealSponsorAddress.completePageAndContinue({
         addressPreference: 'Post Code Search',
         postCode: 'E1 6AN',
+        postCodeSearch: {
+          valuseOfAddressToSelectFromDropdown: '6 Brushfield Street, London',
+        },
       });
 
       await exui_pages.startAppealSponsorContactPreference.verifyUserIsOnPage();
