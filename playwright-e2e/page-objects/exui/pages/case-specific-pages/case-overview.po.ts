@@ -27,6 +27,12 @@ export class CaseOverviewPage extends CaseOverViewBase {
       .getByRole('heading', { level: 2, name: 'Current progress of the case', exact: true })
       .first()
       .filter({ hasNot: this.page.locator('xpath=ancestor::div[@hidden]') }),
+    doThisNowUpdateLegalRepDetailsBanner: this.page
+      .getByRole('img', {
+        name: 'Important message: Do this now. Select Update legal representative details from the Next step dropdown and enter your details. You will not receive important notifications about the appeal until you do this.',
+        exact: true,
+      })
+      .filter({ visible: true }),
     doThisNextHeading: this.doThisNextHeadingLocator,
     doThisNextParagraph: this.doThisNextHeadingLocator.locator('~ p'),
     doThisNextHeadingsLevel2: this.doThisNextHeadingLocator.locator('~ h2'),
@@ -36,6 +42,13 @@ export class CaseOverviewPage extends CaseOverViewBase {
     whatToDoNextHeading: this.whatToDoNextHeadingLocator,
     whatToDoNextParagraph: this.whatToDoNextHeadingLocator.locator('~ p'),
     stfFlag: this.$commonCaseOverviewElements.stfFlag,
+    legalRepresentativeHeading: this.page.getByRole('heading', { level: 2, name: 'Legal representative', exact: true }).filter({ visible: true }),
+    legalRepCompanyLabel: this.page.locator('th[id="case-viewer-field-label--legalRepCompany"]'),
+    legalRepCompanyValue: this.page.locator('td[id="case-viewer-field-read--legalRepCompany"]'),
+    legalRepEmailLabel: this.page.locator('th[id="case-viewer-field-label--legalRepresentativeEmailAddress"]'),
+    legalRepEmailValue: this.page.locator('td[id="case-viewer-field-read--legalRepresentativeEmailAddress"]'),
+    legalRepReferenceLabel: this.page.locator('th[id="case-viewer-field-label--legalRepReferenceNumber"]'),
+    legalRepReferenceValue: this.page.locator('td[id="case-viewer-field-read--legalRepReferenceNumber"]'),
   } as const satisfies Record<string, Locator>;
 
   public async verifyUserIsOnPage(options: { timeoutMs?: number }): Promise<void> {
