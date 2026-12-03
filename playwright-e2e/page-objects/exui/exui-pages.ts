@@ -1,6 +1,10 @@
 import { Page } from '@playwright/test';
 import {
   CaseListPage,
+  NocCaseReferencePage,
+  NocClientDetailsPage,
+  NocCheckAndSubmitPage,
+  NocSubmitSuccessPage,
   CardPaymentConfirmationPage,
   CaseOverviewPage,
   CreateCasePage,
@@ -56,6 +60,9 @@ import {
   StartAppealConfirmPage,
   RecordRemissionDecisionPage,
   RecordRemissionDecisionDetailsPage,
+  UpdateRepresentativeDetailsPage,
+  UpdateRepresentativeDetailsSubmitPage,
+  UpdateRepresentativeDetailsConfirmPage,
   RecordRemissionDecisionSubmitPage,
   RecordRemissionDecisionConfirmPage,
   RequestCaseBuildingPage,
@@ -207,6 +214,10 @@ export class ExuiPages {
   private readonly page: Page;
 
   public readonly caseList: CaseListPage;
+  public readonly nocCaseReference: NocCaseReferencePage;
+  public readonly nocClientDetails: NocClientDetailsPage;
+  public readonly nocCheckAndSubmit: NocCheckAndSubmitPage;
+  public readonly nocSubmitSuccess: NocSubmitSuccessPage;
   public readonly cardPaymentConfirmation: CardPaymentConfirmationPage;
   public readonly caseOverview: CaseOverviewPage;
   public readonly createCase: CreateCasePage;
@@ -262,6 +273,9 @@ export class ExuiPages {
   public readonly startAppealConfirm: StartAppealConfirmPage;
   public readonly recordRemissionDecision: RecordRemissionDecisionPage;
   public readonly recordRemissionDecisionDetails: RecordRemissionDecisionDetailsPage;
+  public readonly updateRepresentativeDetails: UpdateRepresentativeDetailsPage;
+  public readonly updateRepresentativeDetailsSubmit: UpdateRepresentativeDetailsSubmitPage;
+  public readonly updateRepresentativeDetailsConfirm: UpdateRepresentativeDetailsConfirmPage;
   public readonly recordRemissionDecisionSubmit: RecordRemissionDecisionSubmitPage;
   public readonly recordRemissionDecisionConfirm: RecordRemissionDecisionConfirmPage;
   public readonly requestCaseBuilding: RequestCaseBuildingPage;
@@ -411,6 +425,10 @@ export class ExuiPages {
   constructor(page: Page) {
     this.page = page;
     this.caseList = new CaseListPage(this.page);
+    this.nocCaseReference = new NocCaseReferencePage(this.page);
+    this.nocClientDetails = new NocClientDetailsPage(this.page);
+    this.nocCheckAndSubmit = new NocCheckAndSubmitPage(this.page);
+    this.nocSubmitSuccess = new NocSubmitSuccessPage(this.page);
     this.cardPaymentConfirmation = new CardPaymentConfirmationPage(this.page);
     this.caseOverview = new CaseOverviewPage(this.page);
     this.createCase = new CreateCasePage(this.page);
@@ -466,6 +484,9 @@ export class ExuiPages {
     this.startAppealConfirm = new StartAppealConfirmPage(this.page);
     this.recordRemissionDecision = new RecordRemissionDecisionPage(this.page);
     this.recordRemissionDecisionDetails = new RecordRemissionDecisionDetailsPage(this.page);
+    this.updateRepresentativeDetails = new UpdateRepresentativeDetailsPage(this.page);
+    this.updateRepresentativeDetailsSubmit = new UpdateRepresentativeDetailsSubmitPage(this.page);
+    this.updateRepresentativeDetailsConfirm = new UpdateRepresentativeDetailsConfirmPage(this.page);
     this.recordRemissionDecisionSubmit = new RecordRemissionDecisionSubmitPage(this.page);
     this.recordRemissionDecisionConfirm = new RecordRemissionDecisionConfirmPage(this.page);
     this.requestCaseBuilding = new RequestCaseBuildingPage(this.page);

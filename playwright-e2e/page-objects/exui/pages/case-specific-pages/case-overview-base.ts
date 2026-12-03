@@ -34,6 +34,7 @@ type DropdownEventTypes =
   | 'Remove Statutory Timeframe'
   | 'Submit hearing requirements'
   | 'Force case - prepare hearing'
+  | 'Update representative details'
   | 'Raise Query';
 
 type CaseOverviewTabsType =
