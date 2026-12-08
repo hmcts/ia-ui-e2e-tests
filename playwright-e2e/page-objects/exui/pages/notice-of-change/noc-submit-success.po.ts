@@ -28,16 +28,17 @@ export class NocSubmitSuccessPage extends ExuiBase {
     await this.verifyUserIsOnExpectedPage({
       urlPath: 'noc',
       pageHeading: this.$static.pageHeading,
-      timeout: 15_000,
     });
   }
 
-  public async verifyAllTextOnPage(options: { onlineCaseReferenceNumber: string }): Promise<void> {
+  public async verifyAllTextOnPage(options: { caseID: string }): Promise<void> {
     await Promise.all([
       expect(this.$static.nowRepresentingClientText).toBeVisible(),
-      expect(this.$static.nowRepresentingClientText).toHaveText(`You're now representing a client on case ${options.onlineCaseReferenceNumber}`),
+      expect(this.$static.nowRepresentingClientText).toHaveText(`You're now representing a client on case ${options.caseID}`),
       expect(this.$static.emailSentToLegalRepText).toBeVisible(),
-      expect(this.$static.emailSentToLegalRepText).toHaveText("If the client had legal representation, we've sent an email to their legal representative."),
+      expect(this.$static.emailSentToLegalRepText).toHaveText(
+        "If the client had legal representation, we've sent an email to their legal representative.",
+      ),
       expect(this.$static.whatHappensNextHeading).toBeVisible(),
       expect(this.$static.caseWillAppearInCaseListText).toBeVisible(),
       expect(this.$static.caseWillAppearInCaseListText).toHaveText('This case will now appear in your case list.'),

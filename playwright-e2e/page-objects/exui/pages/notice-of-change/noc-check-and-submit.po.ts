@@ -56,6 +56,6 @@ export class NocCheckAndSubmitPage extends ExuiBase {
       expect(this.$inputs.servedNoticeOnEveryPartyCheckbox).toBeChecked(),
     ]);
 
-    await this.$interactive.submitButton.click();
+    await this.navigationClick(this.$interactive.submitButton, this.$static.pageHeading);
   }
 }

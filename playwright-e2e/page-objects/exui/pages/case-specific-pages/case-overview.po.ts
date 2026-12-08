@@ -2,10 +2,31 @@ import { Page, Locator, expect } from '@playwright/test';
 import { CaseOverViewBase } from './case-overview-base';
 import { config } from '../../../../utils';
 
+type CaseOverviewDetailsType =
+  | 'Appeal reference'
+  | 'Appellant name'
+  | 'Date of birth'
+  | 'Nationalities'
+  | 'Type of appeal'
+  | 'Hearing centre'
+  | 'Home Office UAN or GWF reference'
+  | 'Out of country'
+  | 'Company'
+  | 'Email'
+  | 'Legal representative reference';
+
 export class CaseOverviewPage extends CaseOverViewBase {
   constructor(page: Page) {
     super(page);
   }
+
+  public $caseOverviewDetailsLocator = (label: CaseOverviewDetailsType): Locator => {
+    return this.page.locator('[id*="case-viewer-field-label"]').filter({ visible: true }).getByText(label, { exact: true });
+  };
+
+  public $caseOverviewDetailsValueLocator = (label: CaseOverviewDetailsType): Locator => {
+    return this.page.locator('tr', { has: this.$caseOverviewDetailsLocator(label) }).locator('ccd-field-read');
+  };
 
   public readonly $interactive = {
     nextStepsDropdown: this.$commonCaseOverviewElements.nextStepsDropdown,
@@ -42,13 +63,8 @@ export class CaseOverviewPage extends CaseOverViewBase {
     whatToDoNextHeading: this.whatToDoNextHeadingLocator,
     whatToDoNextParagraph: this.whatToDoNextHeadingLocator.locator('~ p'),
     stfFlag: this.$commonCaseOverviewElements.stfFlag,
-    legalRepresentativeHeading: this.page.getByRole('heading', { level: 2, name: 'Legal representative', exact: true }).filter({ visible: true }),
-    legalRepCompanyLabel: this.page.locator('th[id="case-viewer-field-label--legalRepCompany"]'),
-    legalRepCompanyValue: this.page.locator('td[id="case-viewer-field-read--legalRepCompany"]'),
-    legalRepEmailLabel: this.page.locator('th[id="case-viewer-field-label--legalRepresentativeEmailAddress"]'),
-    legalRepEmailValue: this.page.locator('td[id="case-viewer-field-read--legalRepresentativeEmailAddress"]'),
-    legalRepReferenceLabel: this.page.locator('th[id="case-viewer-field-label--legalRepReferenceNumber"]'),
-    legalRepReferenceValue: this.page.locator('td[id="case-viewer-field-read--legalRepReferenceNumber"]'),
+    caseDetailsHeading: this.page.getByRole('heading', { level: 2, name: 'Case details', exact: true }).filter({ visible: true }),
+    legalRepresentativeHeading: this.page.getByRole('heading', { level: 2, name: 'Legal representative', exact: true }),
   } as const satisfies Record<string, Locator>;
 
   public async verifyUserIsOnPage(options: { timeoutMs?: number }): Promise<void> {

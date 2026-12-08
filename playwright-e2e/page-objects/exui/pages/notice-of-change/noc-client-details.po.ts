@@ -51,6 +51,6 @@ export class NocClientDetailsPage extends ExuiBase {
       expect(this.$inputs.lastNameInput).toHaveValue(options.lastName),
     ]);
 
-    await this.$interactive.continueButton.click();
+    await this.navigationClick(this.$interactive.continueButton, this.$static.pageHeading);
   }
 }

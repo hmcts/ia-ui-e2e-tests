@@ -1,6 +1,7 @@
 import { CuiPages } from './cui-pages';
 import { PageFixtures } from '../page.fixtures';
 import { Page } from '@playwright/test';
+import { IdamSignInPage } from '../idam-sign-in-page.po';
 
 export interface CuiPageFixtures {
   cui_pages: CuiPages;
@@ -19,27 +20,31 @@ export const cuiPageFixtures = {
   },
   cui_login: async ({ idam_signInPage, cui_pages }: PageFixtures, use) => {
     let cuiPages: CuiPages;
+    let idamSignInPage: IdamSignInPage;
     await use(async (options: { email: string; password: string; pageContext?: Page }) => {
       cuiPages = options.pageContext ? await cui_pages.newPageContext({ pageContext: options.pageContext }) : cui_pages;
+      idamSignInPage = options.pageContext ? await idam_signInPage.newPageContext({ pageContext: options.pageContext }) : idam_signInPage;
 
       await cuiPages.startAppeal.goTo();
       await cuiPages.startAppeal.verifyUserIsOnPage();
       await cuiPages.startAppeal.navigationClick(cuiPages.startAppeal.$interactive.signInLink);
-      await idam_signInPage.citizenSignIn(options.email, options.password);
+      await idamSignInPage.citizenSignIn(options.email, options.password);
 
       await cuiPages.caseList.verifyUserIsOnPage();
     });
   },
   cui_signOutAndBackIn: async ({ idam_signInPage, cui_pages }: PageFixtures, use) => {
     let cuiPages: CuiPages;
+    let idamSignInPage: IdamSignInPage;
     await use(async (options: { email: string; password: string; pageContext?: Page }) => {
       cuiPages = options.pageContext ? await cui_pages.newPageContext({ pageContext: options.pageContext }) : cui_pages;
+      idamSignInPage = options.pageContext ? await idam_signInPage.newPageContext({ pageContext: options.pageContext }) : idam_signInPage;
 
       await cuiPages.appealOverview.navigationClick(cuiPages.appealOverview.$headerComponent.signOutLink);
       await cuiPages.startAppeal.verifyUserIsOnPage();
       await cuiPages.startAppeal.navigationClick(cuiPages.startAppeal.$interactive.signInLink);
 
-      await idam_signInPage.citizenSignIn(options.email, options.password);
+      await idamSignInPage.citizenSignIn(options.email, options.password);
 
       await cuiPages.caseList.verifyUserIsOnPage();
     });

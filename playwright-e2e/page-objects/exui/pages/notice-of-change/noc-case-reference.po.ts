@@ -45,16 +45,14 @@ export class NocCaseReferencePage extends ExuiBase {
       expect(this.$static.onlineCaseReferenceNumberLabel).toBeVisible(),
       expect(this.$static.onlineCaseReferenceNumberLabel).toHaveText('Online case reference number'),
       expect(this.$static.onlineCaseReferenceNumberHint).toBeVisible(),
-      expect(this.$static.onlineCaseReferenceNumberHint).toHaveText(
-        'This is a 16-digit number from MyHMCTS, for example 1111-2222-3333-4444',
-      ),
+      expect(this.$static.onlineCaseReferenceNumberHint).toHaveText('This is a 16-digit number from MyHMCTS, for example 1111-2222-3333-4444'),
     ]);
   }
 
-  public async completePageAndContinue(options: { onlineCaseReferenceNumber: string }): Promise<void> {
-    await this.$inputs.onlineCaseReferenceNumberInput.fill(options.onlineCaseReferenceNumber);
-    await expect(this.$inputs.onlineCaseReferenceNumberInput).toHaveValue(options.onlineCaseReferenceNumber);
+  public async completePageAndContinue(options: { caseId: string }): Promise<void> {
+    await this.$inputs.onlineCaseReferenceNumberInput.fill(options.caseId);
+    await expect(this.$inputs.onlineCaseReferenceNumberInput).toHaveValue(options.caseId);
 
-    await this.$interactive.continueButton.click();
+    await this.navigationClick(this.$interactive.continueButton, this.$static.pageHeading);
   }
 }
