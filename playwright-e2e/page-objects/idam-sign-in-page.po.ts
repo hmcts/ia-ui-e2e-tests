@@ -37,4 +37,8 @@ export class IdamSignInPage extends Base {
     await this.$interactive.passwordInput.fill(password);
     await this.navigationClick(this.$interactive.continueButton);
   }
+
+  public async newPageContext(options: { pageContext: Page }): Promise<IdamSignInPage> {
+    return new IdamSignInPage(options.pageContext);
+  }
 }

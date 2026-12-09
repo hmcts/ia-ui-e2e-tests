@@ -15,5 +15,6 @@ export abstract class ExuiBase extends Base {
   public readonly $headerComponent = {
     caseListLink: this.page.getByRole('link', { name: 'Case list', exact: true }),
     createCaseLink: this.page.getByRole('link', { name: 'Create case', exact: true }),
+    noticeOfChangeLink: this.page.getByRole('link', { name: 'Notice of change', exact: true }),
   } as const satisfies Record<string, Locator>;
 }
