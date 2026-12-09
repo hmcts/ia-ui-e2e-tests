@@ -99,11 +99,23 @@ test.describe(
 
         await exui_pages.updateRepresentativeDetailsSubmit.verifyUserIsOnPage();
         await Promise.all([
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionLocator('Company')).toBeVisible(),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Company')).toBeVisible(),
           expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Company')).toHaveText(legalRepDetails.company),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionLocator('Given names')).toBeVisible(),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Given names')).toBeVisible(),
           expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Given names')).toHaveText(legalRepDetails.givenNames),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionLocator('Family name')).toBeVisible(),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Family name')).toBeVisible(),
           expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Family name')).toHaveText(legalRepDetails.familyName),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionLocator('Email')).toBeVisible(),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Email')).toBeVisible(),
           expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Email')).toHaveText(legalRepDetails.emailAddress),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionLocator('Contact number')).toBeVisible(),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Contact number')).toBeVisible(),
           expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Contact number')).toHaveText(legalRepDetails.contactNumber),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionLocator('Own reference')).toBeVisible(),
+          expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Own reference')).toBeVisible(),
           expect(exui_pages.updateRepresentativeDetailsSubmit.$questionValueLocator('Own reference')).toHaveText(legalRepDetails.ownReference),
         ]);
         await exui_pages.updateRepresentativeDetailsSubmit.submitUpdate();
