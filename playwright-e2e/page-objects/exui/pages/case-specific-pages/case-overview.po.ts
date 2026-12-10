@@ -109,7 +109,7 @@ export class CaseOverviewPage extends CaseOverViewBase {
       expect(isAnyVisible).toBeTruthy();
     }).toPass({
       timeout,
-      intervals: [1_000],
+      intervals: [3_000],
     });
   }
 }

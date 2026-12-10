@@ -46,6 +46,13 @@ export type AppealMasterPayloadOptionsType = {
   hearingType: HearingWihtoutFeeDecisionType;
   feeRemissionType?: RemissionTypeOption;
   feeRemissionClaimType?: ExuiRemissionClaimType;
+  stfAutomaticValidation?: {
+    homeOfficeReferenceNumber: string;
+    appellantTitle: string;
+    appellantFirstName: string;
+    appellantLastName: string;
+    appeallantDateOfBirth: { day: number; month: number; year: number };
+  };
 };
 
 export type AppealMasterPayloadDynamicDataType = {
@@ -93,6 +100,16 @@ export class AppealMasterPayload {
             oocDecisionType: appealData.appellantNotInUk.oocDecisionType,
             nationality: appealData.nationality,
             homeOfficeReferenceNumber: appealData.homeOfficeReferenceNumber,
+            stfAutomaticValidation: {
+              appellantTitle: appealData.stfAutomaticValidation?.appellantTitle ?? 'Mr',
+              appellantFirstName: appealData.stfAutomaticValidation?.appellantFirstName ?? 'John',
+              appellantLastName: appealData.stfAutomaticValidation?.appellantLastName ?? 'Doe',
+              appeallantDateOfBirth: {
+                day: appealData.stfAutomaticValidation?.appeallantDateOfBirth?.day ?? 1,
+                month: appealData.stfAutomaticValidation?.appeallantDateOfBirth?.month ?? 1,
+                year: appealData.stfAutomaticValidation?.appeallantDateOfBirth?.year ?? 1990,
+              },
+            },
           }),
         );
         break;
@@ -113,6 +130,16 @@ export class AppealMasterPayload {
                 isAppellantStateless: appealData.isAppellantStateless,
                 nationality: appealData.nationality,
                 homeOfficeReferenceNumber: appealData.homeOfficeReferenceNumber,
+                stfAutomaticValidation: {
+                  appellantTitle: appealData.stfAutomaticValidation?.appellantTitle ?? 'Mr',
+                  appellantFirstName: appealData.stfAutomaticValidation?.appellantFirstName ?? 'John',
+                  appellantLastName: appealData.stfAutomaticValidation?.appellantLastName ?? 'Doe',
+                  appeallantDateOfBirth: {
+                    day: appealData.stfAutomaticValidation?.appeallantDateOfBirth?.day ?? 1,
+                    month: appealData.stfAutomaticValidation?.appeallantDateOfBirth?.month ?? 1,
+                    year: appealData.stfAutomaticValidation?.appeallantDateOfBirth?.year ?? 1990,
+                  },
+                },
               }),
             );
             break;
@@ -122,6 +149,16 @@ export class AppealMasterPayload {
                 isAppellantStateless: appealData.isAppellantStateless,
                 nationality: appealData.nationality,
                 homeOfficeReferenceNumber: appealData.homeOfficeReferenceNumber,
+                stfAutomaticValidation: {
+                  appellantTitle: appealData.stfAutomaticValidation?.appellantTitle ?? 'Mr',
+                  appellantFirstName: appealData.stfAutomaticValidation?.appellantFirstName ?? 'John',
+                  appellantLastName: appealData.stfAutomaticValidation?.appellantLastName ?? 'Doe',
+                  appeallantDateOfBirth: {
+                    day: appealData.stfAutomaticValidation?.appeallantDateOfBirth?.day ?? 1,
+                    month: appealData.stfAutomaticValidation?.appeallantDateOfBirth?.month ?? 1,
+                    year: appealData.stfAutomaticValidation?.appeallantDateOfBirth?.year ?? 1990,
+                  },
+                },
               }),
             );
             break;
