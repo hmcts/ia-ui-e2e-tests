@@ -1,7 +1,7 @@
 import { test, expect } from '../../../../fixtures.js';
 
 test.describe(
-  'The purpose of this test is to verify the (Withdraw my appeal) link is functional and the citizen can send a request to withdraw their appeal',
+  'The purpose of this test is to verify the (Withdraw my appeal) link is functional and the citizen can send a request to withdraw their appeal, which is then actioned in ExUI by a legal officer or judge',
   { tag: ['@functional'] },
   () => {
     test('Verify citizen user is able to send a request to withdraw their appeal with supporting evidence', async ({
