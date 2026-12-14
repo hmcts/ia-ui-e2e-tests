@@ -35,6 +35,7 @@ type DropdownEventTypes =
   | 'Submit hearing requirements'
   | 'Force case - prepare hearing'
   | 'Update representative details'
+  | 'Decide an application'
   | 'Raise Query';
 
 type CaseOverviewTabsType =

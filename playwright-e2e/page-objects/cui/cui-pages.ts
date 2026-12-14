@@ -97,6 +97,11 @@ import {
   FtpaEvidencePage,
   FtpaCheckAnswersPage,
   FtpaConfirmationPage,
+  AskWithdrawPage,
+  SupportingEvidenceWithdrawPage,
+  ProvideSupportingEvidenceWithdrawPage,
+  CheckAnswerWithdrawPage,
+  RequestSentPage,
 } from './pages/index';
 
 import { CardPaymentDetailsPage } from '../card-payment-details.po';
@@ -204,6 +209,11 @@ export class CuiPages {
   public readonly ftpaEvidence: FtpaEvidencePage;
   public readonly ftpaCheckAnswers: FtpaCheckAnswersPage;
   public readonly ftpaConfirmation: FtpaConfirmationPage;
+  public readonly askWithdraw: AskWithdrawPage;
+  public readonly supportingEvidenceWithdraw: SupportingEvidenceWithdrawPage;
+  public readonly provideSupportingEvidenceWithdraw: ProvideSupportingEvidenceWithdrawPage;
+  public readonly checkAnswerWithdraw: CheckAnswerWithdrawPage;
+  public readonly requestSent: RequestSentPage;
 
   constructor(page: Page) {
     this.page = page;
@@ -307,6 +317,11 @@ export class CuiPages {
     this.ftpaEvidence = new FtpaEvidencePage(page);
     this.ftpaCheckAnswers = new FtpaCheckAnswersPage(page);
     this.ftpaConfirmation = new FtpaConfirmationPage(page);
+    this.askWithdraw = new AskWithdrawPage(page);
+    this.supportingEvidenceWithdraw = new SupportingEvidenceWithdrawPage(page);
+    this.provideSupportingEvidenceWithdraw = new ProvideSupportingEvidenceWithdrawPage(page);
+    this.checkAnswerWithdraw = new CheckAnswerWithdrawPage(page);
+    this.requestSent = new RequestSentPage(page);
   }
 
   /**

@@ -63,6 +63,10 @@ import {
   UpdateRepresentativeDetailsPage,
   UpdateRepresentativeDetailsSubmitPage,
   UpdateRepresentativeDetailsConfirmPage,
+  DecideAnApplicationSelectApplicationPage,
+  DecideAnApplicationPage,
+  DecideAnApplicationSubmitPage,
+  DecideAnApplicationConfirmPage,
   RecordRemissionDecisionSubmitPage,
   RecordRemissionDecisionConfirmPage,
   RequestCaseBuildingPage,
@@ -206,6 +210,7 @@ import {
   QueriesTabQueryDetailsPage,
   DocumentsTabPage,
   TasksTabPage,
+  ApplicationsTabPage,
 } from './pages/index';
 import { CardPaymentDetailsPage } from '../card-payment-details.po';
 import { CardPaymentConfirmDetailsPage } from '../card-payment-confirm-details.po';
@@ -276,6 +281,10 @@ export class ExuiPages {
   public readonly updateRepresentativeDetails: UpdateRepresentativeDetailsPage;
   public readonly updateRepresentativeDetailsSubmit: UpdateRepresentativeDetailsSubmitPage;
   public readonly updateRepresentativeDetailsConfirm: UpdateRepresentativeDetailsConfirmPage;
+  public readonly decideAnApplicationSelectApplication: DecideAnApplicationSelectApplicationPage;
+  public readonly decideAnApplication: DecideAnApplicationPage;
+  public readonly decideAnApplicationSubmit: DecideAnApplicationSubmitPage;
+  public readonly decideAnApplicationConfirm: DecideAnApplicationConfirmPage;
   public readonly recordRemissionDecisionSubmit: RecordRemissionDecisionSubmitPage;
   public readonly recordRemissionDecisionConfirm: RecordRemissionDecisionConfirmPage;
   public readonly requestCaseBuilding: RequestCaseBuildingPage;
@@ -420,6 +429,7 @@ export class ExuiPages {
   public readonly queriesTab: QueriesTabPage;
   public readonly queriesTabQueryDetails: QueriesTabQueryDetailsPage;
   public readonly documentsTab: DocumentsTabPage;
+  public readonly applicationsTab: ApplicationsTabPage;
   public readonly tasksTab: TasksTabPage;
 
   constructor(page: Page) {
@@ -487,6 +497,10 @@ export class ExuiPages {
     this.updateRepresentativeDetails = new UpdateRepresentativeDetailsPage(this.page);
     this.updateRepresentativeDetailsSubmit = new UpdateRepresentativeDetailsSubmitPage(this.page);
     this.updateRepresentativeDetailsConfirm = new UpdateRepresentativeDetailsConfirmPage(this.page);
+    this.decideAnApplicationSelectApplication = new DecideAnApplicationSelectApplicationPage(this.page);
+    this.decideAnApplication = new DecideAnApplicationPage(this.page);
+    this.decideAnApplicationSubmit = new DecideAnApplicationSubmitPage(this.page);
+    this.decideAnApplicationConfirm = new DecideAnApplicationConfirmPage(this.page);
     this.recordRemissionDecisionSubmit = new RecordRemissionDecisionSubmitPage(this.page);
     this.recordRemissionDecisionConfirm = new RecordRemissionDecisionConfirmPage(this.page);
     this.requestCaseBuilding = new RequestCaseBuildingPage(this.page);
@@ -634,6 +648,7 @@ export class ExuiPages {
     this.queriesTab = new QueriesTabPage(this.page);
     this.queriesTabQueryDetails = new QueriesTabQueryDetailsPage(this.page);
     this.documentsTab = new DocumentsTabPage(this.page);
+    this.applicationsTab = new ApplicationsTabPage(this.page);
     this.tasksTab = new TasksTabPage(this.page);
   }
 
