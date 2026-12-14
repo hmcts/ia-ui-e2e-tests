@@ -15,6 +15,7 @@ export class AppealOverviewPage extends CuiBase {
     askForMoreTimeLink: this.page.getByRole('link', { name: 'Ask for more time' }),
     backToYourAppealsButton: this.page.getByRole('link', { name: 'Back to view appeals', exact: true }),
     iAmNoLongerRepresentingMyselfLink: this.page.getByRole('link', { name: 'I am no longer representing myself', exact: true }),
+    withdrawMyAppealLink: this.page.getByRole('link', { name: 'Withdraw my appeal', exact: true }),
   } as const satisfies Record<string, Locator>;
 
   public readonly $static = {

@@ -63,6 +63,10 @@ export * from './case-specific-pages/events/record-remission-decision/record-rem
 export * from './case-specific-pages/events/update-representative-details/update-representative-details.po';
 export * from './case-specific-pages/events/update-representative-details/update-representative-details-submit.po';
 export * from './case-specific-pages/events/update-representative-details/update-representative-details-confirm.po';
+export * from './case-specific-pages/events/decide-an-application/decide-an-application-select-application.po';
+export * from './case-specific-pages/events/decide-an-application/decide-an-application.po';
+export * from './case-specific-pages/events/decide-an-application/decide-an-application-submit.po';
+export * from './case-specific-pages/events/decide-an-application/decide-an-application-confirm.po';
 export * from './case-specific-pages/events/request-case-building/request-case-building.po';
 export * from './case-specific-pages/events/build-your-case/build-case.po';
 export * from './case-specific-pages/events/build-your-case/build-case-submit.po';
@@ -200,6 +204,7 @@ export * from './case-specific-pages/case-overview-tabs/validation-tab/validatio
 export * from './case-specific-pages/case-overview-tabs/queries-tab/queries-tab.po.ts';
 export * from './case-specific-pages/case-overview-tabs/queries-tab/queries-tab-query-details.po.ts';
 export * from './case-specific-pages/case-overview-tabs/documents-tab/documents-tab.po.ts';
+export * from './case-specific-pages/case-overview-tabs/applications-tab/applications-tab.po.ts';
 export * from './case-specific-pages/case-overview-tabs/tasks-tab/respond-to-a-query/respond-to-a-query.po.ts';
 export * from './case-specific-pages/case-overview-tabs/tasks-tab/respond-to-a-query/respond-to-a-query-submit.po.ts';
 export * from './case-specific-pages/case-overview-tabs/tasks-tab/respond-to-a-query/respond-to-a-query-confirm.po.ts';

@@ -6,5 +6,6 @@ import { Base } from '../base';
 export abstract class CuiBase extends Base {
   public readonly $headerComponent = {
     signOutLink: this.page.getByRole('link', { name: 'Sign out', exact: true }),
+    viewAppealsLink: this.page.getByRole('link', { name: 'View appeals', exact: true }),
   } as const satisfies Record<string, Locator>;
 }
