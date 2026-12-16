@@ -34,7 +34,9 @@ export class LegalRepApiClient extends BaseExuiApiClient {
   }
 
   public async createDraftAppealMasterApplication(appealData: AppealMasterPayloadOptionsType): Promise<StartAppealResponseDataType> {
-    const HomeOfficeReferenceNumber = `HOR${await this.dataUtils.generateRandomNumber({ digitLength: 7 })}`;
+    const HomeOfficeReferenceNumber =
+      appealData.stfAutomaticValidation?.homeOfficeReferenceNumber ?? `HOR${await this.dataUtils.generateRandomNumber({ digitLength: 7 })}`;
+
     let decisionDate: { day: number; month: number; year: number };
 
     if (appealData.isApplicationInTime === 'Yes') {

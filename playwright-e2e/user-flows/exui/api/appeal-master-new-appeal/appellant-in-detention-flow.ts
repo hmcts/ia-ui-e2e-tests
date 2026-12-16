@@ -17,6 +17,12 @@ type AppellantInDetentionFlowOptions = {
   isAppellantStateless: YesOrNoType;
   nationality?: Nationality;
   homeOfficeReferenceNumber: string;
+  stfAutomaticValidation: {
+    appellantTitle: string;
+    appellantFirstName: string;
+    appellantLastName: string;
+    appeallantDateOfBirth: { day: number; month: number; year: number };
+  };
 };
 
 export class AppellantInDetentionFlow {
@@ -73,13 +79,13 @@ export class AppellantInDetentionFlow {
 
     addToPayload(
       await this.startAppealAppellantBasicDetails.appellantBasicDetails({
-        title: 'Mr',
-        givenNames: 'John',
-        familyName: 'Doe',
+        title: options.stfAutomaticValidation.appellantTitle,
+        givenNames: options.stfAutomaticValidation.appellantFirstName,
+        familyName: options.stfAutomaticValidation.appellantLastName,
         dateOfBirth: {
-          day: 1,
-          month: 1,
-          year: 1990,
+          day: options.stfAutomaticValidation.appeallantDateOfBirth.day,
+          month: options.stfAutomaticValidation.appeallantDateOfBirth.month,
+          year: options.stfAutomaticValidation.appeallantDateOfBirth.year,
         },
       }),
     );
