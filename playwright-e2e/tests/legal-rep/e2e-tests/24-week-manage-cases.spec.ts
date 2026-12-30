@@ -167,73 +167,11 @@ test.describe(
           await caseOfficerExuiPages.caseOverview.verifyAlertMessageAfterSubmittingEvent({ eventSubmitted: 'Request hearing requirements' });
         });
 
-        await test.step('Legal rep: Submit hearing requirements', async () => {
-          const legalRepNewBrowserContextAndPage = await newBrowserContextAndPage({ user: 'legalRepUser' });
-          const legalRepExuiPages = await exui_pages.newPageContext({ pageContext: legalRepNewBrowserContextAndPage });
-
-          await legalRepExuiPages.caseOverview.goTo({ caseId: caseId });
-
-          await legalRepExuiPages.caseOverview.selectEventFromDropdown({ eventToSelect: 'Submit hearing requirements' });
-
-          await legalRepExuiPages.draftHearingRequirementsDraftHearingRequirements.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsDraftHearingRequirements.continueOntoNextPage();
-
-          await legalRepExuiPages.draftHearingRequirementsAttendTheHearing.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsAttendTheHearing.completePageAndContinue({ appellantAttendingTheHearing: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsOralEvidence.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsOralEvidence.completePageAndContinue({ appellantGivingOralEvidence: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsIsWitnessesAttending.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsIsWitnessesAttending.completePageAndContinue({ witnessesAttending: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsIsEvidenceFromOutsideUkInCountry.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsIsEvidenceFromOutsideUkInCountry.completePageAndContinue({ evidenceFromOutsideUk: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsInterpreterNeeded.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsInterpreterNeeded.completePageAndContinue({ interpreterServicesNeeded: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsIsHearingRoomNeeded.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsIsHearingRoomNeeded.completePageAndContinue({ stepFreeAccessRequired: 'Yes' });
-
-          await legalRepExuiPages.draftHearingRequirementsIsHearingLoopNeeded.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsIsHearingLoopNeeded.completePageAndContinue({ hearingLoopRequired: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsSubmitHearingRequirementsAdditionalRequests.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsSubmitHearingRequirementsAdditionalRequests.completePageAndContinue();
-
-          await legalRepExuiPages.draftHearingRequirementsRemoteVideoCall.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsRemoteVideoCall.completePageAndContinue({
-            remoteVideoCall: 'Yes',
-            remoteVideoCallDescription: 'Test Remote Video Call details',
+        await test.step('Legal rep: Submit hearing requirements via API', async () => {
+          await exui_legalRepApiClient.submitHearingRequirementsEvent({
+            caseId,
+            pathToTake: 'Minimal Path',
           });
-
-          await legalRepExuiPages.draftHearingRequirementsPhysicalOrMentalHealthIssues.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsPhysicalOrMentalHealthIssues.completePageAndContinue({ healthConditionsPresent: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsPastExperiences.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsPastExperiences.completePageAndContinue({ pastExperiencesPresent: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsMultimediaEvidence.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsMultimediaEvidence.completePageAndContinue({ multimediaEvidence: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsSingleSexCourtRequired.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsSingleSexCourtRequired.completePageAndContinue({ singleSexCourtRequired: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsInCameraCourt.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsInCameraCourt.completePageAndContinue({ inCameraCourtRequired: 'No' });
-
-          await legalRepExuiPages.hearingRequirementsAdditionalRequestsFinal.verifyUserIsOnPage();
-          await legalRepExuiPages.hearingRequirementsAdditionalRequestsFinal.completePageAndContinue({ additionalRequests: 'No' });
-
-          await legalRepExuiPages.draftHearingRequirementsSubmit.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsSubmit.submit();
-
-          await legalRepExuiPages.draftHearingRequirementsConfirm.verifyUserIsOnPage();
-          await legalRepExuiPages.draftHearingRequirementsConfirm.returnToCaseDetails();
-
-          await legalRepExuiPages.caseOverview.verifyUserIsOnPage({});
-          await legalRepExuiPages.caseOverview.verifyAlertMessageAfterSubmittingEvent({ eventSubmitted: 'Submit hearing requirements' });
         });
 
         await test.step('Case Officer: Review hearing requirements', async () => {

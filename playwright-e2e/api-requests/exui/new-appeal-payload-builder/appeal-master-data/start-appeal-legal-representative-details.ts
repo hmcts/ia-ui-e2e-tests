@@ -1,21 +1,21 @@
 import { YesOrNoType } from '../../../../citizen-types.js';
 interface StartAppealLegalRepresentativeDetailsData {
-  legalRepCompany: String;
-  legalRepName: String;
-  legalRepFamilyName: String;
-  legalRepMobilePhoneNumber: String;
-  legalRepReferenceNumber: String;
+  legalRepCompany: string;
+  legalRepName: string;
+  legalRepFamilyName: string;
+  legalRepMobilePhoneNumber: string;
+  legalRepReferenceNumber: string;
   isFeePaymentEnabled: 'Yes';
   isRemissionsEnabled: 'Yes';
 }
 
 export class StartAppealLegalRepresentativeDetails {
   public async legalRepresentativeDetails(options: {
-    legalRepCompany: String;
-    legalRepName: String;
-    legalRepFamilyName: String;
-    legalRepMobilePhoneNumber: String;
-    legalRepReferenceNumber: String;
+    legalRepCompany: string;
+    legalRepName: string;
+    legalRepFamilyName: string;
+    legalRepMobilePhoneNumber: string;
+    legalRepReferenceNumber: string;
   }): Promise<StartAppealLegalRepresentativeDetailsData> {
     return {
       legalRepCompany: options.legalRepCompany,
