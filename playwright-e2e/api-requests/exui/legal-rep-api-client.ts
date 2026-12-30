@@ -8,10 +8,12 @@ import {
   PaymentGroupsApi,
   CardPaymentApi,
   BuildYourCaseApi,
+  SubmitHearingRequirementsApi,
 } from './requests/index';
 import { AppealMasterPayload, AppealMasterPayloadOptionsType } from './new-appeal-payload-builder/appeal-master-payload';
 import { DataUtils } from '../../utils/data.utils.js';
 import { BuildYourCaseEventType } from '../../exui-event-types';
+import { SubmitHearingRequirementsEventType } from './requests/legal-rep/submit-hearing-requirements.api';
 
 export class LegalRepApiClient extends BaseExuiApiClient {
   private startAppealApi: StartAppealApi;
@@ -22,6 +24,7 @@ export class LegalRepApiClient extends BaseExuiApiClient {
   private cardPaymentApi: CardPaymentApi;
   private buildYourCaseApi: BuildYourCaseApi;
   private dataUtils = new DataUtils();
+  private submitHearingRequirementsApi: SubmitHearingRequirementsApi;
 
   constructor(apiContext: APIRequestContext) {
     super(apiContext);
@@ -31,6 +34,7 @@ export class LegalRepApiClient extends BaseExuiApiClient {
     this.cardPaymentApi = new CardPaymentApi(apiContext);
     this.paymentGroupsApi = new PaymentGroupsApi(apiContext);
     this.buildYourCaseApi = new BuildYourCaseApi(apiContext);
+    this.submitHearingRequirementsApi = new SubmitHearingRequirementsApi(apiContext);
   }
 
   public async createDraftAppealMasterApplication(appealData: AppealMasterPayloadOptionsType): Promise<StartAppealResponseDataType> {
@@ -84,5 +88,10 @@ export class LegalRepApiClient extends BaseExuiApiClient {
 
   public async submitBuildYourCaseEvent(options: BuildYourCaseEventType): Promise<void> {
     await this.buildYourCaseApi.submitEvent(options);
+  }
+
+  public async submitHearingRequirementsEvent(options: SubmitHearingRequirementsEventType): Promise<void> {
+    await this.verifyCaseIsInExpectedState({ caseId: options.caseId, expectedStateName: 'Submit hearing requirements' });
+    await this.submitHearingRequirementsApi.submitEvent(options);
   }
 }
